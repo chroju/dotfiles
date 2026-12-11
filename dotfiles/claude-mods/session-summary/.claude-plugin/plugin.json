@@ -1,0 +1,6 @@
+{
+  "name": "session-summary",
+  "version": "0.1.0",
+  "description": "A pane beside the chat: the session's goal, its progress, and the pull requests it opened with their status",
+  "types": "./types/index.d.ts"
+}

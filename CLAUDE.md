@@ -50,6 +50,7 @@ brew bundle dump --file=./Brewfile     # Update Brewfile with current packages
 - `dotfiles/claude-mods/` - Claude Code mods (function-hook plugins), loaded via `CLAUDE_CODE_PLUGIN_DIRS` in `.claude/settings.json`
   - Not under `dotfiles/HOME/`: per-file symlinks resolve outside the plugin folder and the engine refuses them (path-traversal)
   - `session-hud` - One band above the prompt: rate limits, context, the current branch's PR checks (toast on change), and Datadog auth before `pup` runs
+  - `session-summary` - A pane beside the chat (`/session-summary`): the session's goal and progress, written by Haiku at each turn's end (a press on a line scrolls the conversation there), what the last turn asked of you, the answers you picked in question dialogs, time and cost, the repository and the issues you named, and the PRs `gh pr create` opened with their state, checks, conflicts and unresolved review threads
 
 - `dotfiles/raycast-scripts/` - Raycast extension scripts
 - `Brewfile` - Homebrew package definitions
