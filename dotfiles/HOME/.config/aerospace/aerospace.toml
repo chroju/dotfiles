@@ -83,6 +83,11 @@ on-window-detected = [
         if = 'test %{app-bundle-id} = us.zoom.xos || test %{app-bundle-id} = com.tinyspeck.slackmacgap || test %{app-bundle-id} = com.google.Chrome || test %{app-bundle-id} = notion.id',
         run = 'move-node-to-workspace com; layout floating',
     },
+    # Popups/dialogs AeroSpace already floats stay on the focused workspace
+    {
+        if = 'test %{window-layout} = floating',
+        run = 'true',
+    },
     # Everything else
     { if = 'true', run = 'move-node-to-workspace misc' },
 ]
