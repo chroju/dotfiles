@@ -1,7 +1,7 @@
 #!/bin/bash
 # Arrange the "dev" workspace: Obsidian or Workflowy on the left (never both
 # open at once), every other tiled window
-# (Rex, Firefox, Claude, ...) in a vertical accordion on the right.
+# (Rex, Ghostty, Firefox, Claude, ...) in a vertical accordion on the right.
 #
 # Run from aerospace.toml: by on-window-detected when one of these apps opens a
 # window, and by the service-mode 'd' binding. Flattens the tree, pushes
@@ -25,7 +25,7 @@ tiled_ids() {
   aerospace list-windows "$@" --format '%{window-id}|%{window-layout}' | awk -F'|' '$2 != "floating" {print $1}'
 }
 
-for app in md.obsidian com.pake.a9b0fd9 com.superlogical.rex org.mozilla.firefox com.anthropic.claudefordesktop; do
+for app in md.obsidian com.pake.a9b0fd9 com.superlogical.rex com.mitchellh.ghostty org.mozilla.firefox com.anthropic.claudefordesktop; do
   for wid in $(tiled_ids --monitor all --app-bundle-id $app); do
     aerospace move-node-to-workspace --window-id "$wid" $ws
   done
