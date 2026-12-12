@@ -1,10 +1,11 @@
 #!/bin/bash
-# Arrange the "dev" workspace: Obsidian on the left, every other tiled window
+# Arrange the "dev" workspace: Obsidian or Workflowy on the left (never both
+# open at once), every other tiled window
 # (Rex, Firefox, Claude, ...) in a vertical accordion on the right.
 #
 # Run from aerospace.toml: by on-window-detected when one of these apps opens a
 # window, and by the service-mode 'd' binding. Flattens the tree, pushes
-# Obsidian to the left edge and one window to the right edge, joins it with its
+# the note app to the left edge and one window to the right edge, joins it with its
 # left neighbour, then moves the rest right until they enter that container.
 # Floating windows (e.g. Firefox popups) are left alone.
 #
@@ -24,14 +25,15 @@ tiled_ids() {
   aerospace list-windows "$@" --format '%{window-id}|%{window-layout}' | awk -F'|' '$2 != "floating" {print $1}'
 }
 
-for app in md.obsidian com.superlogical.rex org.mozilla.firefox com.anthropic.claudefordesktop; do
+for app in md.obsidian com.pake.a9b0fd9 com.superlogical.rex org.mozilla.firefox com.anthropic.claudefordesktop; do
   for wid in $(tiled_ids --monitor all --app-bundle-id $app); do
     aerospace move-node-to-workspace --window-id "$wid" $ws
   done
 done
 
 aerospace flatten-workspace-tree --workspace $ws
-obs=$(tiled_ids --workspace $ws --app-bundle-id md.obsidian | head -n1)
+# The note app pinned to the left: Obsidian (md.obsidian) or Workflowy (com.pake.a9b0fd9)
+obs=$( { tiled_ids --workspace $ws --app-bundle-id md.obsidian; tiled_ids --workspace $ws --app-bundle-id com.pake.a9b0fd9; } | head -n1)
 others=$(tiled_ids --workspace $ws | grep -vx "${obs:-none}")
 first=$(echo "$others" | head -n1)
 rest=$(echo "$others" | sed 1d)

@@ -64,10 +64,10 @@ on-window-detected = [
         if = 'test %{app-bundle-id} = com.raycast.macos',
         run = 'true',
     },
-    # dev: Obsidian on the left, the others in an accordion on the right.
+    # dev: Obsidian or Workflowy on the left, the others in an accordion on the right.
     # Rearranged by arrange-dev.sh every time one of these apps opens a window
     {
-        if = 'test %{app-bundle-id} = md.obsidian || test %{app-bundle-id} = com.anthropic.claudefordesktop || test %{app-bundle-id} = com.mitchellh.ghostty || test %{app-bundle-id} = com.superlogical.rex',
+        if = 'test %{app-bundle-id} = md.obsidian || test %{app-bundle-id} = com.pake.a9b0fd9 || test %{app-bundle-id} = com.anthropic.claudefordesktop || test %{app-bundle-id} = com.mitchellh.ghostty || test %{app-bundle-id} = com.superlogical.rex',
         run = ['move-node-to-workspace dev', 'exec-and-forget ~/.config/aerospace/arrange-dev.sh --wait'],
     },
     # Firefox popups (sign-in, password managers) float on the focused workspace
@@ -191,7 +191,7 @@ gaps.outer.right =      0
     f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
     backspace = ['close-all-windows-but-current', 'mode main']
 
-    # Rearrange dev by hand (Obsidian left, accordion right): see arrange-dev.sh
+    # Rearrange dev by hand (Obsidian or Workflowy left, accordion right): see arrange-dev.sh
     d = ['mode main', 'exec-and-forget ~/.config/aerospace/arrange-dev.sh']
 
     # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
