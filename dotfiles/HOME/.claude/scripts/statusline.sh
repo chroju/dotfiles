@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code statusLine script
-# Displays: owner/repo | ⎇ branch[*] | Ctx: X.X% | Model
+# Displays: owner/repo | ⎇ branch[*] | Ctx: X.X% | Model (effort)
 # (owner/repo is an OSC 8 hyperlink on the host, a raw URL inside devcontainers;
 #  branch has a trailing * when running inside a non-main worktree)
 
@@ -44,6 +44,11 @@ else
 fi
 
 MODEL_NAME=$(echo "$input" | jq -r '.model.display_name // .model.id // ""')
+
+EFFORT_LEVEL=$(echo "$input" | jq -r '.effort.level // empty')
+if [ -n "$EFFORT_LEVEL" ]; then
+  MODEL_NAME="${MODEL_NAME} (${EFFORT_LEVEL})"
+fi
 
 DEVCONTAINER_IND=""
 if [ -n "${container}" ]; then
